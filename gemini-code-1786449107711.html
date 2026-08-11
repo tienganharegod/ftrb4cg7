@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ms Lê Hằng English - IELTS Reading & Grammar Mock Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-pink: #ff80ab;
+      --primary-purple: #8854c0;
+      --accent-teal: #00C9A7;
+      --accent-yellow: #FDCB6E;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --correct-color: #00D26A;
+      --wrong-color: #FF4757;
+      --highlight-bg: #d1c4e9;
+      --highlight-color: #ffffff;
+      --text-dark: #2d3436;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #ff80ab, #8854c0, #00C9A7, #FDCB6E, #ffcdd2, #e1bee7);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="10" y="30" font-size="22">🏃‍♂️</text><text x="70" y="35" font-size="20">⚽</text><text x="20" y="85" font-size="20">🎨</text><text x="80" y="90" font-size="22">🎵</text><text x="50" y="60" font-size="18">🌟</text></svg>');
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #f8bbd0;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      line-height: 1.2;
+    }
+
+    .brand-title h2 {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #e91e63;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 5px 14px;
+      border-radius: 25px;
+      box-shadow: 0 3px 0 #e0e0e0;
+      border: 2px solid #f0f0f0;
+    }
+
+    .timer-display {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #d81b60;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .btn-timer {
+      background: var(--primary-pink);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #d81b60;
+      transition: all 0.2s ease;
+      font-size: 0.8rem;
+    }
+
+    .btn-timer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #d81b60;
+    }
+
+    .progress-bar-wrapper {
+      width: 100%;
+      background: #e0e0e0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--correct-color));
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .tab-bar {
+      display: flex;
+      background: rgba(255,255,255,0.7);
+      padding: 8px 20px 0;
+      gap: 8px;
+      z-index: 9;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      background: #fff;
+      border: 2px solid #f8bbd0;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      font-weight: 800;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-purple);
+      color: white;
+      border-color: var(--primary-purple);
+      transform: translateY(-2px);
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 120px);
+      gap: 15px;
+      padding: 10px 15px 15px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .split-pane {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      border: 3px solid #fff;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px;
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+
+    @media (max-width: 850px) {
+      body {
+        overflow-y: auto;
+      }
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .split-pane {
+        height: auto;
+        max-height: 600px;
+      }
+    }
+
+    .passage-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin-bottom: 12px;
+      text-align: center;
+      border-bottom: 2px dashed #f8bbd0;
+      padding-bottom: 8px;
+    }
+
+    .paragraph-block {
+      margin-bottom: 16px;
+      background: #fff;
+      padding: 14px;
+      border-radius: 15px;
+      border: 2px solid #f3e5f5;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.02);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .trans-toggle-btn {
+      margin-top: 8px;
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .trans-toggle-btn:hover {
+      background: #e1bee7;
+    }
+
+    .translation-text {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      background: #fce4ec;
+      border-left: 4px solid var(--primary-pink);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #4a148c;
+      line-height: 1.6;
+    }
+
+    .sentence-target {
+      background-color: #fff59d !important;
+      border-radius: 4px;
+      padding: 2px 4px;
+      box-shadow: 0 0 10px #fbc02d;
+      animation: pulseHighlight 2s infinite;
+    }
+
+    @keyframes pulseHighlight {
+      0% { background-color: #fff59d; }
+      50% { background-color: #ffe082; }
+      100% { background-color: #fff59d; }
+    }
+
+    ::selection {
+      background-color: #d1c4e9;
+      color: #ffffff;
+    }
+
+    .custom-highlight {
+      background-color: #d1c4e9 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+      border-radius: 4px;
+      padding: 1px 3px;
+    }
+
+    /* CSS Visual Signs Drawing */
+    .sign-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 15px 0;
+      border: 2px dashed #ce93d8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .sign-emergency-box {
+      background: #00875a;
+      border: 4px solid #ffffff;
+      padding: 15px 25px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      font-weight: 900;
+      box-shadow: 0 6px 0 #00563b;
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .sign-emergency-box .icon {
+      font-size: 2.2rem;
+      margin-bottom: 4px;
+    }
+
+    .sign-emergency-box h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .sign-phone-box {
+      background: #fffde7;
+      border: 3px solid #fbc02d;
+      border-radius: 15px;
+      padding: 14px 20px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: 0 5px 0 #f57f17;
+      color: #f57f17;
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .glossary-section {
+      margin-top: 25px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      border: 2px solid #e1bee7;
+    }
+
+    .glossary-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-bottom: 12px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .glossary-table th, .glossary-table td {
+      border: 1px solid #f8bbd0;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: #f8bbd0;
+      color: #8854c0;
+      font-weight: 800;
+    }
+
+    .glossary-table tr:nth-child(even) {
+      background: #fcf4f8;
+    }
+
+    .question-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 3px solid #f0f0f0;
+      box-shadow: 0 5px 0 #e0e0e0;
+      transition: transform 0.2s;
+    }
+
+    .question-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .question-number {
+      font-weight: 900;
+      color: var(--primary-purple);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mcq-btn {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dee2e6;
+      transition: all 0.15s ease;
+      color: #495057;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mcq-btn:hover {
+      background: #fce4ec;
+      border-color: var(--primary-pink);
+      transform: scale(1.01);
+    }
+
+    .mcq-btn.correct {
+      background: var(--correct-color) !important;
+      color: white !important;
+      border-color: #00b853 !important;
+      box-shadow: 0 4px 0 #009624 !important;
+    }
+
+    .mcq-btn.wrong {
+      background: var(--wrong-color) !important;
+      color: white !important;
+      border-color: #d63031 !important;
+      box-shadow: 0 4px 0 #c0392b !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 15px;
+      background: #f3e5f5;
+      border-radius: 14px;
+      padding: 14px;
+      border-left: 5px solid var(--primary-purple);
+      font-size: 0.9rem;
+      animation: fadeIn 0.3s ease;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-step-title {
+      font-weight: 800;
+      color: var(--primary-purple);
+      margin-top: 8px;
+    }
+
+    .btn-locate {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      color: #6a1b9a;
+      border: 2px solid #ab47bc;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 2px 0 #ab47bc;
+      transition: all 0.2s;
+    }
+
+    .btn-locate:hover {
+      background: #ab47bc;
+      color: white;
+    }
+
+    .action-bar {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-submit-test {
+      background: linear-gradient(45deg, #FF4081, #7C4DFF);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 30px;
+      box-shadow: 0 5px 0 #c2185b;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit-test:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #c2185b;
+    }
+
+    .modal-overlay {
+      display: none;
+      position fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 25px;
+      padding: 30px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 4px solid var(--primary-pink);
+      animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-score {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin: 12px 0;
+    }
+
+    .modal-badge {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header Bar -->
+  <header>
+    <div class="brand-title">
+      <h1>Ms Lê Hằng English</h1>
+      <h2>IELTS READING & GRAMMAR MOCK TEST</h2>
+    </div>
+
+    <div class="timer-container">
+      <span style="font-size: 1.1rem;">⏱️</span>
+      <div id="timerDisplay" class="timer-display">20:00</div>
+      <button id="btnTimerControl" class="btn-timer" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div style="padding: 0 20px; background: rgba(255,255,255,0.85);">
+    <div class="progress-bar-wrapper">
+      <div id="progressBarFill" class="progress-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Passage Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(1)">Bài 1: Visual Signs & Outdoor Activities (Q29-Q36)</button>
+    <button class="tab-btn" onclick="switchTab(2)">Bài 2: Music and Arts in Education (Q37-Q40)</button>
+  </div>
+
+  <div class="main-container">
+
+    <!-- LEFT PANE: READING PASSAGES & VISUAL NOTICES -->
+    <div class="split-pane" id="passagePane">
+      
+      <!-- TAB 1 CONTENT: SIGNS & OUTDOOR ACTIVITIES -->
+      <div id="passage1" class="passage-content">
+        <h2 class="passage-title">SECTION I: VISUAL NOTICES & SIGNS</h2>
+        
+        <!-- Q29 Sign CSS Drawing -->
+        <div class="sign-card-wrapper">
+          <div class="sign-emergency-box">
+            <div class="icon">🏃‍♂️🚪</div>
+            <h3>EMERGENCY EXIT ONLY</h3>
+          </div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 1: Emergency Exit Sign</p>
+        </div>
+
+        <!-- Q30 Sign CSS Drawing -->
+        <div class="sign-card-wrapper">
+          <div class="sign-phone-box">
+            📲 🎬 🔕<br>
+            Please turn off your phone during the movie.<br>
+            This helps everyone enjoy the show.
+          </div>
+          <p style="margin-top:8px; font-weight:800; color:#555;">Notice 2: Cinema Phone Rule</p>
+        </div>
+
+        <h2 class="passage-title" style="margin-top:25px;">SECTION II: OUTDOOR ACTIVITIES FOR STUDENTS</h2>
+        
+        <div class="paragraph-block">
+          <p>
+            <span id="p1-s1" class="sentence">Some people think that learning is the most important activity of students.</span> 
+            <span id="p1-s2" class="sentence">However, it is necessary for them to take part in other activities outdoors.</span> 
+            <span id="p1-s3" class="sentence">They will help students realise their potential abilities.</span> 
+            <span id="p1-s4" class="sentence">They never know how fast they are until they are in competition with their friends in a race.</span> 
+            <span id="p1-s5" class="sentence">They won’t be aware of how helpful they are until their friends get into trouble.</span> 
+            <span id="p1-s6" class="sentence">In addition, some outdoor games require cooperation.</span> 
+            <span id="p1-s7" class="sentence">Students need to join hands to score points for their team.</span> 
+            <span id="p1-s8" class="sentence">Furthermore, thanks to the trips they join, they can discover new things.</span> 
+            <span id="p1-s9" class="sentence">They know more about different cultures and different ways of life.</span> 
+            <span id="p1-s10" class="sentence">These things will help them broaden their horizons.</span> 
+            <span id="p1-s11" class="sentence">No books or no subjects can teach them such soft skills, but these outdoor activities can.</span>
+          </p>
+          <button class="trans-toggle-btn" onclick="toggleTranslation('trans1')">🌟 Mở dịch đoạn này</button>
+          <div id="trans1" class="translation-text">
+            Một số người cho rằng học tập là hoạt động quan trọng nhất của học sinh. Tuy nhiên, việc các em tham gia vào các hoạt động ngoài trời khác là rất cần thiết. Chúng sẽ giúp học sinh nhận ra khả năng tiềm ẩn của mình. Các em sẽ không bao giờ biết mình chạy nhanh như thế nào cho đến khi thi đấu với bạn bè trong một cuộc đua. Các em sẽ không nhận thức được mình có thể giúp ích như thế nào cho đến khi bạn bè của mình gặp khó khăn. Ngoài ra, một số trò chơi ngoài trời đòi hỏi sự hợp tác. Học sinh cần chung tay để ghi điểm cho đội của mình. Hơn nữa, nhờ những chuyến đi tham gia, các em có thể khám phá những điều mới lạ. Các em biết nhiều hơn về các nền văn hóa khác nhau và những cách sống khác nhau. Những điều này sẽ giúp các em mở rộng tầm mắt. Không có cuốn sách hay môn học nào có thể dạy cho các em những kỹ năng mềm như vậy, nhưng các hoạt động ngoài trời này thì có thể.
+          </div>
+        </div>
+
+        <!-- Glossary cho Bài 1 -->
+        <div class="glossary-section">
+          <div class="glossary-title">📖 Vocabulary Bank - Bài 1 (Outdoor Activities & Signs)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr><th>Word</th><th>POS</th><th>Vietnamese Meaning</th><th>Synonym / Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Emergency</td><td>(n)</td><td>Trường hợp khẩn cấp</td><td>Crisis, urgency</td></tr>
+              <tr><td>Exit</td><td>(n)</td><td>Lối ra, lối thoát</td><td>Way out, egress</td></tr>
+              <tr><td>Potential</td><td>(adj/n)</td><td>Tiềm năng, tiềm ẩn</td><td>Latent, prospective, capacity</td></tr>
+              <tr><td>Be aware of</td><td>(v phr)</td><td>Nhận thức được, biết về</td><td>Know, realize, perceive</td></tr>
+              <tr><td>Helpful</td><td>(adj)</td><td>Có ích, biết giúp đỡ</td><td>Useful, supportive, obliging</td></tr>
+              <tr><td>Useless</td><td>(adj)</td><td>Vô dụng (Trái nghĩa helpful)</td><td>Futile, worthless, ineffective</td></tr>
+              <tr><td>Cooperation</td><td>(n)</td><td>Sự hợp tác, phối hợp</td><td>Collaboration, teamwork</td></tr>
+              <tr><td>Join hands</td><td>(v phr)</td><td>Chung tay, cùng làm</td><td>Work together, unite</td></tr>
+              <tr><td>Discover</td><td>(v)</td><td>Khám phá, phát hiện</td><td>Find out, explore, uncover</td></tr>
+              <tr><td>Broaden horizons</td><td>(v phr)</td><td>Mở rộng tầm mắt, tri thức</td><td>Expand worldview, enrich mind</td></tr>
+              <tr><td>Soft skills</td><td>(n)</td><td>Kỹ năng mềm</td><td>Interpersonal skills</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2 CONTENT: MUSIC AND ARTS IN EDUCATION -->
+      <div id="passage2" class="passage-content" style="display:none;">
+        <h2 class="passage-title">SECTION II: MUSIC AND ARTS IN EDUCATION</h2>
+        
+        <div class="paragraph-block">
+          <p>
+            <span id="p2-s1" class="sentence">Music and arts play an important role in (37) ______.</span> 
+            <span id="p2-s2" class="sentence">Schools encourage students to take part in art activities such as painting, dancing, or playing musical instruments because it helps them express their creativity and emotions.</span> 
+            <span id="p2-s3" class="sentence">(38) ______ teaches students discipline and teamwork, as they often need to practice regularly and collaborate with others in performances or projects.</span> 
+            <span id="p2-s4" class="sentence">Additionally, engaging in these activities can improve students’ self-confidence (39) ______.</span> 
+            <span id="p2-s5" class="sentence">Music and arts are not only fun but also serve as a great way for children to relax and reduce stress.</span> 
+            <span id="p2-s6" class="sentence">With so many benefits, schools are promoting art programs (40) ______.</span>
+          </p>
+
+          <div style="background:#fff8e1; border:2px solid #ffe082; padding:12px; border-radius:12px; margin-top:10px; font-size:0.9rem;">
+            <strong>Các cụm từ cần chọn để điền vào chỗ trống:</strong><br>
+            <strong>A.</strong> to ensure students have a well-rounded education<br>
+            <strong>B.</strong> students' education and personal development<br>
+            <strong>C.</strong> as they learn to showcase their talents in front of an audience<br>
+            <strong>D.</strong> Participating in music and arts also
+          </div>
+
+          <button class="trans-toggle-btn" onclick="toggleTranslation('trans2')">🌟 Mở dịch đoạn này</button>
+          <div id="trans2" class="translation-text">
+            Âm nhạc và nghệ thuật đóng một vai trò quan trọng trong sự giáo dục và phát triển cá nhân của học sinh. Các trường học khuyến khích học sinh tham gia vào các hoạt động nghệ thuật như hội họa, múa, hoặc chơi các nhạc cụ vì nó giúp các em thể hiện sự sáng tạo và cảm xúc của mình. Việc tham gia vào âm nhạc và nghệ thuật cũng rèn luyện cho học sinh tính kỷ luật và khả năng làm việc nhóm, vì các em thường cần luyện tập đều đặn và hợp tác với những người khác trong các buổi biểu diễn hoặc dự án. Ngoài ra, tham gia vào các hoạt động này có thể cải thiện sự tự tin của học sinh khi các em học cách thể hiện tài năng của mình trước khán giả. Âm nhạc và nghệ thuật không chỉ vui vẻ mà còn là một cách tuyệt vời để trẻ em thư giãn và giảm căng thẳng. Với rất nhiều lợi ích như vậy, các trường học đang đẩy mạnh các chương trình nghệ thuật để đảm bảo học sinh có một nền giáo dục toàn diện.
+          </div>
+        </div>
+
+        <!-- Glossary cho Bài 2 -->
+        <div class="glossary-section">
+          <div class="glossary-title">📖 Vocabulary Bank - Bài 2 (Music & Arts Education)</div>
+          <table class="glossary-table">
+            <thead>
+              <tr><th>Word</th><th>POS</th><th>Vietnamese Meaning</th><th>Synonym / Context</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Personal development</td><td>(n phr)</td><td>Sự phát triển cá nhân</td><td>Self-growth, character building</td></tr>
+              <tr><td>Instrument</td><td>(n)</td><td>Nhạc cụ</td><td>Musical tool (guitar, piano)</td></tr>
+              <tr><td>Creativity</td><td>(n)</td><td>Sự sáng tạo</td><td>Imagination, inventiveness</td></tr>
+              <tr><td>Discipline</td><td>(n)</td><td>Tính kỷ luật</td><td>Self-control, rigor, order</td></tr>
+              <tr><td>Collaborate</td><td>(v)</td><td>Cộng tác, hợp tác</td><td>Cooperate, work together</td></tr>
+              <tr><td>Engaging in</td><td>(v phr)</td><td>Tham gia vào</td><td>Taking part in, participating</td></tr>
+              <tr><td>Self-confidence</td><td>(n)</td><td>Sự tự tin</td><td>Assurance, self-esteem</td></tr>
+              <tr><td>Showcase</td><td>(v)</td><td>Bộc lộ, phô diễn tài năng</td><td>Display, exhibit, present</td></tr>
+              <tr><td>Audience</td><td>(n)</td><td>Khán giả, người xem</td><td>Spectators, listeners</td></tr>
+              <tr><td>Well-rounded</td><td>(adj)</td><td>Toàn diện</td><td>Comprehensive, balanced</td></tr>
+              <tr><td>Promoting</td><td>(v)</td><td>Đẩy mạnh, quảng bá</td><td>Advancing, encouraging</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT PANE: INTERACTIVE EXERCISES -->
+    <div class="split-pane" id="exercisePane">
+      
+      <!-- CÂU HỎI BÀI 1 (TAB 1) -->
+      <div id="exerciseTab1" class="exercise-tab-content">
+        <h3 style="color:var(--primary-purple); margin-bottom:15px;">SECTION I: VISUAL NOTICES & OUTDOOR ACTIVITIES (QUESTIONS 29 - 36)</h3>
+
+        <!-- Q29 -->
+        <div class="question-card" id="qcard-29">
+          <div class="question-number">Question 29 (Notice Comprehension)</div>
+          <div class="question-text">What does the notice say? ("EMERGENCY EXIT ONLY")</div>
+          <div class="mcq-options" id="opts-29" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('29', 'A', 'B')">A. You can use this door anytime you want to enter.</button>
+            <button class="mcq-btn" onclick="checkMCQ('29', 'B', 'B')">B. This door is only for use in emergencies when you need to leave quickly.</button>
+            <button class="mcq-btn" onclick="checkMCQ('29', 'C', 'B')">C. Everyone should use this door to enter the building.</button>
+            <button class="mcq-btn" onclick="checkMCQ('29', 'D', 'B')">D. This door is locked and cannot be opened at all.</button>
+          </div>
+          <div class="explanation-box" id="exp-29">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. You can use this door anytime...: Bạn có thể dùng cửa này bất kỳ lúc nào để đi vào.</p>
+            <p>B. This door is only for use in emergencies...: Cửa này chỉ dùng trong các trường hợp khẩn cấp khi bạn cần rời đi nhanh chóng.</p>
+            <p>C. Everyone should use this door to enter...: Mọi người nên dùng cửa này để đi vào tòa nhà.</p>
+            <p>D. This door is locked...: Cửa này bị khóa và không thể mở được.</p>
+            <div class="exp-step-title">2. Dịch nghĩa bảng thông báo:</div>
+            <p>"EMERGENCY EXIT ONLY" (Chỉ dùng cho lối thoát hiểm khẩn cấp).</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Biển báo chỉ rõ đây là lối thoát hiểm khẩn cấp ("emergency exit only"), do đó nó chỉ được dùng khi xảy ra sự cố khẩn cấp cần di tản rời đi nhanh -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và C nói cửa dùng để đi vào (enter) là sai mục đích lối thoát (exit). D nói cửa bị khóa hoàn toàn không thể mở là sai tính chất cửa thoát hiểm.</p>
+          </div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-card" id="qcard-30">
+          <div class="question-number">Question 30 (Notice Comprehension)</div>
+          <div class="question-text">What does the sign say? ("Please turn off your phone during the movie. This helps everyone enjoy the show.")</div>
+          <div class="mcq-options" id="opts-30" data-correct="C">
+            <button class="mcq-btn" onclick="checkMCQ('30', 'A', 'C')">A. Keep your phone on.</button>
+            <button class="mcq-btn" onclick="checkMCQ('30', 'B', 'C')">B. Use your phone during the movie.</button>
+            <button class="mcq-btn" onclick="checkMCQ('30', 'C', 'C')">C. Turn off your phone while the movie is playing.</button>
+            <button class="mcq-btn" onclick="checkMCQ('30', 'D', 'C')">D. Leave your phone at home.</button>
+          </div>
+          <div class="explanation-box" id="exp-30">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Keep your phone on: Hãy bật điện thoại của bạn.</p>
+            <p>B. Use your phone during the movie: Sử dụng điện thoại trong khi xem phim.</p>
+            <p>C. Turn off your phone while the movie is playing: Tắt điện thoại của bạn trong khi bộ phim đang chiếu.</p>
+            <p>D. Leave your phone at home: Để điện thoại ở nhà.</p>
+            <div class="exp-step-title">2. Dịch nghĩa biển báo:</div>
+            <p>"Vui lòng tắt điện thoại trong khi xem phim. Điều này giúp mọi người thưởng thức buổi chiếu."</p>
+            <div class="exp-step-title">3. Tại sao chọn C?</div>
+            <p>Thông điệp "turn off your phone during the movie" đồng nghĩa trực tiếp với "turn off your phone while the movie is playing" -> Chọn C.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và B khuyến khích bật/dùng điện thoại là ngược lại. D nói để điện thoại ở nhà là thông tin bịa đặt không có trong biển báo.</p>
+          </div>
+        </div>
+
+        <!-- Q31 -->
+        <div class="question-card" id="qcard-31">
+          <div class="question-number">Question 31</div>
+          <div class="question-text">The passage is mainly about .............</div>
+          <div class="mcq-options" id="opts-31" data-correct="C">
+            <button class="mcq-btn" onclick="checkMCQ('31', 'A', 'C')">A. Learning activities</button>
+            <button class="mcq-btn" onclick="checkMCQ('31', 'B', 'C')">B. Students’ competitions</button>
+            <button class="mcq-btn" onclick="checkMCQ('31', 'C', 'C')">C. Why are outdoor activities important to children?</button>
+            <button class="mcq-btn" onclick="checkMCQ('31', 'D', 'C')">D. Which is more important: learning or outdoor activities?</button>
+          </div>
+          <div class="explanation-box" id="exp-31">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. Các hoạt động học tập.</p>
+            <p>B. Các cuộc thi của học sinh.</p>
+            <p>C. Tại sao các hoạt động ngoài trời lại quan trọng đối với trẻ em?</p>
+            <p>D. Cái nào quan trọng hơn: học tập hay hoạt động ngoài trời?</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Đoạn văn chủ yếu nói về điều gì?"</p>
+            <div class="exp-step-title">3. Tại sao chọn C?</div>
+            <p>Toàn bộ đoạn văn liên tục đưa ra các lý do chứng minh sự cần thiết/quan trọng của outdoor activities: giúp nhận ra khả năng, biết giúp đỡ bạn bè, học sự hợp tác, mở rộng tầm mắt và tiếp thu kỹ năng mềm -> Chọn C.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và B chỉ là chi tiết nhỏ. D đặt vấn đề so sánh đối đầu cái nào hơn cái nào là sai trọng tâm ủng hộ outdoor activities bên cạnh học tập.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s2')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q32 -->
+        <div class="question-card" id="qcard-32">
+          <div class="question-number">Question 32</div>
+          <div class="question-text">When do students realize that they are helpful?</div>
+          <div class="mcq-options" id="opts-32" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('32', 'A', 'A')">A. when their friends are in trouble</button>
+            <button class="mcq-btn" onclick="checkMCQ('32', 'B', 'A')">B. when they are in competition with their friend</button>
+            <button class="mcq-btn" onclick="checkMCQ('32', 'C', 'A')">C. when they join trips</button>
+            <button class="mcq-btn" onclick="checkMCQ('32', 'D', 'A')">D. when they discover new thing</button>
+          </div>
+          <div class="explanation-box" id="exp-32">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. khi bạn bè của họ gặp khó khăn/rắc rối.</p>
+            <p>B. khi họ thi đấu với bạn bè.</p>
+            <p>C. khi họ tham gia các chuyến đi.</p>
+            <p>D. khi họ khám phá điều mới.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Khi nào học sinh nhận ra rằng họ biết giúp đỡ / có ích?"</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>Dẫn chứng trong bài: "They won’t be aware of how helpful they are until their friends get into trouble" (Cụm "friends get into trouble" = "friends are in trouble") -> Chọn A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>B là khi nhận ra mình chạy nhanh thế nào. C và D là dịp khám phá văn hóa và điều mới.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s5')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q33 -->
+        <div class="question-card" id="qcard-33">
+          <div class="question-number">Question 33</div>
+          <div class="question-text">How can students learn soft skills..........</div>
+          <div class="mcq-options" id="opts-33" data-correct="C">
+            <button class="mcq-btn" onclick="checkMCQ('33', 'A', 'C')">A. through books</button>
+            <button class="mcq-btn" onclick="checkMCQ('33', 'B', 'C')">B. through subjects</button>
+            <button class="mcq-btn" onclick="checkMCQ('33', 'C', 'C')">C. through outdoor activities</button>
+            <button class="mcq-btn" onclick="checkMCQ('33', 'D', 'C')">D. through games</button>
+          </div>
+          <div class="explanation-box" id="exp-33">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. qua sách vở.</p>
+            <p>B. qua các môn học.</p>
+            <p>C. qua các hoạt động ngoài trời.</p>
+            <p>D. qua các trò chơi.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Học sinh có thể học các kỹ năng mềm bằng cách nào?"</p>
+            <div class="exp-step-title">3. Tại sao chọn C?</div>
+            <p>Dẫn chứng câu cuối bài đọc: "No books or no subjects can teach them such soft skills, but these outdoor activities can" -> Chọn C (through outdoor activities).</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A và B bị bài đọc phủ định trực tiếp ("No books or no subjects"). D quá hẹp so với tổng thể outdoor activities.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s11')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q34 -->
+        <div class="question-card" id="qcard-34">
+          <div class="question-number">Question 34</div>
+          <div class="question-text">According to the passage, which activity is NOT mentioned?</div>
+          <div class="mcq-options" id="opts-34" data-correct="D">
+            <button class="mcq-btn" onclick="checkMCQ('34', 'A', 'D')">A. discover new things</button>
+            <button class="mcq-btn" onclick="checkMCQ('34', 'B', 'D')">B. require cooperation</button>
+            <button class="mcq-btn" onclick="checkMCQ('34', 'C', 'D')">C. realize potential abilities</button>
+            <button class="mcq-btn" onclick="checkMCQ('34', 'D', 'D')">D. have a holiday</button>
+          </div>
+          <div class="explanation-box" id="exp-34">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. discover new things: khám phá những điều mới (có xuất hiện ở câu `p1-s8`).</p>
+            <p>B. require cooperation: yêu cầu sự hợp tác (có xuất hiện ở câu `p1-s6`).</p>
+            <p>C. realize potential abilities: nhận ra khả năng tiềm năng (có xuất hiện ở câu `p1-s3`).</p>
+            <p>D. have a holiday: đi nghỉ mát / có một kỳ nghỉ (KHÔNG có trong bài).</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Theo đoạn văn, hoạt động/yếu tố nào KHÔNG ĐƯỢC ĐỀ CẬP (NOT mentioned)?"</p>
+            <div class="exp-step-title">3. Tại sao chọn D?</div>
+            <p>Cụm từ "have a holiday" hoàn toàn không được nhắc đến trong đoạn văn -> Chọn D.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, B, C đều là các ý xuất hiện trực tiếp trong bài đọc.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s8')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q35 -->
+        <div class="question-card" id="qcard-35">
+          <div class="question-number">Question 35 (Vocabulary - Opposite)</div>
+          <div class="question-text">What is the OPPOSITE of "helpful" as used in the passage?</div>
+          <div class="mcq-options" id="opts-35" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('35', 'A', 'B')">A. kind</button>
+            <button class="mcq-btn" onclick="checkMCQ('35', 'B', 'B')">B. useless</button>
+            <button class="mcq-btn" onclick="checkMCQ('35', 'C', 'B')">C. friendly</button>
+            <button class="mcq-btn" onclick="checkMCQ('35', 'D', 'B')">D. caring</button>
+          </div>
+          <div class="explanation-box" id="exp-35">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. kind (adj): tốt bụng.</p>
+            <p>B. useless (adj): vô ích, không giúp ích được gì.</p>
+            <p>C. friendly (adj): thân thiện.</p>
+            <p>D. caring (adj): chu đáo, quan tâm.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Từ TRÁI NGHĨA (OPPOSITE) với từ 'helpful' (biết giúp đỡ, có ích) là gì?"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Helpful (có ích, hay giúp đỡ) có từ trái nghĩa trực tiếp là "useless" (vô dụng, không giúp ích gì) -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, C, D đều mang nghĩa tích cực gần giống với helpful, không phải từ trái nghĩa.</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s5')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q36 -->
+        <div class="question-card" id="qcard-36">
+          <div class="question-number">Question 36 (Vocabulary - Closest)</div>
+          <div class="question-text">What is the CLOSEST meaning of “be aware of” as used in the passage?</div>
+          <div class="mcq-options" id="opts-36" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('36', 'A', 'B')">A. work</button>
+            <button class="mcq-btn" onclick="checkMCQ('36', 'B', 'B')">B. know</button>
+            <button class="mcq-btn" onclick="checkMCQ('36', 'C', 'B')">C. learn</button>
+            <button class="mcq-btn" onclick="checkMCQ('36', 'D', 'B')">D. teach</button>
+          </div>
+          <div class="explanation-box" id="exp-36">
+            <div class="exp-step-title">1. Phân tích 4 đáp án:</div>
+            <p>A. work (v): làm việc.</p>
+            <p>B. know (v): biết, nhận thức được.</p>
+            <p>C. learn (v): học tập.</p>
+            <p>D. teach (v): dạy dỗ.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu hỏi:</div>
+            <p>"Từ GẦN NGHĨA NHẤT (CLOSEST) với cụm 'be aware of' (nhận thức được, biết) là gì?"</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Be aware of something = know about something (biết/nhận thức được điều gì) -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>Work, learn, teach không đồng nghĩa với trạng thái nhận thức "be aware of".</p>
+            <button class="btn-locate" onclick="locateEvidence('p1-s5')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CÂU HỎI BÀI 2 (TAB 2) -->
+      <div id="exerciseTab2" class="exercise-tab-content" style="display:none;">
+        <h3 style="color:var(--primary-purple); margin-bottom:15px;">SECTION II: MUSIC AND ARTS IN EDUCATION (QUESTIONS 37 - 40)</h3>
+
+        <!-- Q37 -->
+        <div class="question-card" id="qcard-37">
+          <div class="question-number">Question 37 (Sentence Insertion)</div>
+          <div class="question-text">Music and arts play an important role in (37) ______.</div>
+          <div class="mcq-options" id="opts-37" data-correct="B">
+            <button class="mcq-btn" onclick="checkMCQ('37', 'A', 'B')">A. to ensure students have a well-rounded education</button>
+            <button class="mcq-btn" onclick="checkMCQ('37', 'B', 'B')">B. students' education and personal development</button>
+            <button class="mcq-btn" onclick="checkMCQ('37', 'C', 'B')">C. as they learn to showcase their talents in front of an audience</button>
+            <button class="mcq-btn" onclick="checkMCQ('37', 'D', 'B')">D. Participating in music and arts also</button>
+          </div>
+          <div class="explanation-box" id="exp-37">
+            <div class="exp-step-title">1. Phân tích 4 lựa chọn điền:</div>
+            <p>A. để đảm bảo học sinh có nền giáo dục toàn diện.</p>
+            <p>B. sự giáo dục và phát triển cá nhân của học sinh (students' education and personal development).</p>
+            <p>C. khi các em học cách thể hiện tài năng trước khán giả.</p>
+            <p>D. Việc tham gia vào âm nhạc và nghệ thuật cũng...</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu 37:</div>
+            <p>"Âm nhạc và nghệ thuật đóng vai trò quan trọng trong [sự giáo dục và phát triển cá nhân của học sinh]."</p>
+            <div class="exp-step-title">3. Tại sao chọn B?</div>
+            <p>Cấu trúc: "play an important role in + N/Noun Phrase". Phía sau giới từ "in" bắt buộc là cụm danh từ "students' education and personal development" -> Chọn B.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A là động từ to-V, C là mệnh đề "as", D bắt đầu bằng V-ing làm câu đứng sau giới từ "in" bị sai cấu trúc ngữ pháp.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s1')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q38 -->
+        <div class="question-card" id="qcard-38">
+          <div class="question-number">Question 38 (Sentence Insertion)</div>
+          <div class="question-text">(38) ______ teaches students discipline and teamwork...</div>
+          <div class="mcq-options" id="opts-38" data-correct="D">
+            <button class="mcq-btn" onclick="checkMCQ('38', 'A', 'D')">A. to ensure students have a well-rounded education</button>
+            <button class="mcq-btn" onclick="checkMCQ('38', 'B', 'D')">B. students' education and personal development</button>
+            <button class="mcq-btn" onclick="checkMCQ('38', 'C', 'D')">C. as they learn to showcase their talents in front of an audience</button>
+            <button class="mcq-btn" onclick="checkMCQ('38', 'D', 'D')">D. Participating in music and arts also</button>
+          </div>
+          <div class="explanation-box" id="exp-38">
+            <div class="exp-step-title">1. Phân tích ngữ pháp:</div>
+            <p>Chỗ trống đứng đầu câu 38 và làm chủ ngữ cho động từ "teaches" phía sau.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu 38:</div>
+            <p>"[Việc tham gia vào âm nhạc và nghệ thuật cũng] rèn luyện cho học sinh tính kỷ luật và làm việc nhóm..."</p>
+            <div class="exp-step-title">3. Tại sao chọn D?</div>
+            <p>Cụm danh động từ "Participating in music and arts also" đóng vai trò làm chủ ngữ số ít hoàn hảo cho động từ "teaches" -> Chọn D.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, B, C không thể đóng vai trò làm chủ ngữ độc lập cho động từ "teaches".</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s3')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q39 -->
+        <div class="question-card" id="qcard-39">
+          <div class="question-number">Question 39 (Sentence Insertion)</div>
+          <div class="question-text">...can improve students’ self-confidence (39) ______.</div>
+          <div class="mcq-options" id="opts-39" data-correct="C">
+            <button class="mcq-btn" onclick="checkMCQ('39', 'A', 'C')">A. to ensure students have a well-rounded education</button>
+            <button class="mcq-btn" onclick="checkMCQ('39', 'B', 'C')">B. students' education and personal development</button>
+            <button class="mcq-btn" onclick="checkMCQ('39', 'C', 'C')">C. as they learn to showcase their talents in front of an audience</button>
+            <button class="mcq-btn" onclick="checkMCQ('39', 'D', 'C')">D. Participating in music and arts also</button>
+          </div>
+          <div class="explanation-box" id="exp-39">
+            <div class="exp-step-title">1. Phân tích ngữ cảnh:</div>
+            <p>Phía trước nói về việc nâng cao sự tự tin của học sinh ("improve students' self-confidence"). Đứng sau cần một mệnh đề chỉ nguyên nhân/thời điểm giải thích vì sao tự tin hơn.</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu 39:</div>
+            <p>"...có thể nâng cao sự tự tin của học sinh [khi các em học cách thể hiện tài năng của mình trước khán giả]."</p>
+            <div class="exp-step-title">3. Tại sao chọn C?</div>
+            <p>Liên từ "as" (khi/bởi vì) mở đầu mệnh đề "as they learn to showcase their talents in front of an audience" hoàn thành ý nghĩa nâng cao sự tự tin -> Chọn C.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>A, B, D sai cú pháp nối mệnh đề ở cuối câu.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s4')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+
+        <!-- Q40 -->
+        <div class="question-card" id="qcard-40">
+          <div class="question-number">Question 40 (Sentence Insertion)</div>
+          <div class="question-text">With so many benefits, schools are promoting art programs (40) ______.</div>
+          <div class="mcq-options" id="opts-40" data-correct="A">
+            <button class="mcq-btn" onclick="checkMCQ('40', 'A', 'A')">A. to ensure students have a well-rounded education</button>
+            <button class="mcq-btn" onclick="checkMCQ('40', 'B', 'A')">B. students' education and personal development</button>
+            <button class="mcq-btn" onclick="checkMCQ('40', 'C', 'A')">C. as they learn to showcase their talents in front of an audience</button>
+            <button class="mcq-btn" onclick="checkMCQ('40', 'D', 'A')">D. Participating in music and arts also</button>
+          </div>
+          <div class="explanation-box" id="exp-40">
+            <div class="exp-step-title">1. Phân tích ngữ pháp:</div>
+            <p>Cuối câu chỉ mục đích của hành động "schools are promoting art programs": to + V (để làm gì).</p>
+            <div class="exp-step-title">2. Dịch nghĩa câu 40:</div>
+            <p>"Với rất nhiều lợi ích như vậy, các trường học đang đẩy mạnh các chương trình nghệ thuật [để đảm bảo học sinh có một nền giáo dục toàn diện]."</p>
+            <div class="exp-step-title">3. Tại sao chọn A?</div>
+            <p>Cụm "to ensure students have a well-rounded education" làm rõ mục tiêu giáo dục toàn diện -> Chọn A.</p>
+            <div class="exp-step-title">4. Tại sao 3 đáp án còn lại SAI?</div>
+            <p>B, C, D đã được điền hợp lý ở các câu trước và không có cấu trúc chỉ mục đích to-V.</p>
+            <button class="btn-locate" onclick="locateEvidence('p2-s6')">🖱️ Vị trí dẫn chứng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Bar Submit -->
+      <div class="action-bar">
+        <button class="btn-submit-test" onclick="submitTest()">🏆 NỘP BÀI THI</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Score Modal -->
+  <div class="modal-overlay" id="scoreModal">
+    <div class="modal-card">
+      <h2 style="color: var(--primary-purple); font-size: 1.8rem;">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+      <div class="modal-score" id="scoreValue">0 / 12</div>
+      <div class="modal-badge" id="scoreBadge">THIÊN TÀI IELTS 9.0!</div>
+      <p id="scoreComment" style="color: #555; line-height: 1.5; font-weight: 700;">Em làm bài rất tuyệt vời!</p>
+      <button class="btn-submit-test" style="margin-top: 20px; font-size: 0.95rem; padding: 10px 25px;" onclick="closeModal()">ĐÓNG & XEM LẠI BÀI</button>
+    </div>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playCorrectSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+    }
+
+    function playWrongSound() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(130.81, audioCtx.currentTime + 0.25);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    let totalQuestions = 12;
+    let userAnswers = {};
+    let timerSeconds = 20 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function toggleTimer() {
+      const btn = document.getElementById('btnTimerControl');
+      if (!isTimerRunning) {
+        isTimerRunning = true;
+        btn.innerText = "TẠM DỪNG";
+        btn.style.background = "#ff9800";
+        timerInterval = setInterval(updateTimer, 1000);
+      } else {
+        isTimerRunning = false;
+        btn.innerText = "TIẾP TỤC";
+        btn.style.background = "#4caf50";
+        clearInterval(timerInterval);
+      }
+    }
+
+    function updateTimer() {
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById('timerDisplay').innerText = "00:00";
+        alert("⏰ Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+        disableInputs();
+        submitTest();
+        return;
+      }
+      timerSeconds--;
+      let m = Math.floor(timerSeconds / 60);
+      let s = timerSeconds % 60;
+      document.getElementById('timerDisplay').innerText = 
+        `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+    }
+
+    function disableInputs() {
+      document.querySelectorAll('input, select, button.mcq-btn').forEach(el => {
+        el.disabled = true;
+      });
+    }
+
+    // CHUYỂN TAB ĐỘC LẬP TỪNG BÀI
+    function switchTab(tabIndex) {
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === tabIndex);
+      });
+
+      document.querySelectorAll('.passage-content').forEach((p, idx) => {
+        p.style.display = (idx + 1 === tabIndex) ? 'block' : 'none';
+      });
+
+      document.querySelectorAll('.exercise-tab-content').forEach((ex, idx) => {
+        ex.style.display = (idx + 1 === tabIndex) ? 'block' : 'none';
+      });
+
+      document.getElementById('passagePane').scrollTop = 0;
+      document.getElementById('exercisePane').scrollTop = 0;
+    }
+
+    function toggleTranslation(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function updateProgress() {
+      let count = Object.keys(userAnswers).length;
+      let pct = (count / totalQuestions) * 100;
+      document.getElementById('progressBarFill').style.width = pct + '%';
+    }
+
+    function checkMCQ(qKey, chosenOptKey, correctOptKey) {
+      const container = document.getElementById(`opts-${qKey}`);
+      const btns = container.querySelectorAll('.mcq-btn');
+      const exp = document.getElementById(`exp-${qKey}`);
+
+      btns.forEach(btn => btn.disabled = true);
+      exp.style.display = 'block';
+
+      btns.forEach(btn => {
+        let optText = btn.innerText.trim();
+        let isChosen = optText.startsWith(chosenOptKey);
+        let isCorrect = optText.startsWith(correctOptKey);
+
+        if (isChosen) {
+          if (chosenOptKey === correctOptKey) {
+            btn.classList.add('correct');
+            playCorrectSound();
+            userAnswers[qKey] = true;
+            launchConfetti();
+          } else {
+            btn.classList.add('wrong');
+            playWrongSound();
+            userAnswers[qKey] = false;
+          }
+        }
+        if (isCorrect && chosenOptKey !== correctOptKey) {
+          btn.classList.add('correct');
+        }
+      });
+      updateProgress();
+    }
+
+    function locateEvidence(sentenceId) {
+      if (sentenceId.startsWith('p1')) switchTab(1);
+      else if (sentenceId.startsWith('p2')) switchTab(2);
+
+      document.querySelectorAll('.sentence').forEach(s => s.classList.remove('sentence-target'));
+      const target = document.getElementById(sentenceId);
+      if (target) {
+        target.classList.add('sentence-target');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.addEventListener('mouseup', function() {
+      const selection = window.getSelection();
+      if (!selection.isCollapsed && selection.toString().trim().length > 0) {
+        const range = selection.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'custom-highlight';
+        try {
+          range.surroundContents(span);
+        } catch (e) {}
+      }
+    });
+
+    function shuffleOptionsOnLoad() {
+      document.querySelectorAll('.mcq-options').forEach(container => {
+        const buttons = Array.from(container.children);
+        for (let i = buttons.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+        }
+        buttons.forEach(btn => container.appendChild(btn));
+      });
+    }
+
+    function submitTest() {
+      let score = 0;
+      for (let k in userAnswers) {
+        if (userAnswers[k] === true) score++;
+      }
+
+      document.getElementById('scoreValue').innerText = `${score} / ${totalQuestions}`;
+      const badge = document.getElementById('scoreBadge');
+      const comment = document.getElementById('scoreComment');
+
+      let pct = (score / totalQuestions) * 100;
+      if (pct === 100) {
+        badge.innerText = "🏆 THIÊN TÀI IELTS 9.0!";
+        comment.innerText = "Xuất sắc tuyệt đối! Em đã làm đúng 100% toàn bộ bài thi!";
+      } else if (pct >= 70) {
+        badge.innerText = "🌟 LÀM TỐT LẮM!";
+        comment.innerText = "Kỹ năng đọc hiểu rất ấn tượng! Đọc lại giải thích 4 bước để đạt điểm tuyệt đối nhé!";
+      } else if (pct >= 50) {
+        badge.innerText = "👍 KHÁ TỐT!";
+        comment.innerText = "Em đã làm tương đối tốt. Hãy đọc kỹ lại phần giải thích để cải thiện các câu làm sai!";
+      } else {
+        badge.innerText = "💪 CỐ LÊN NHÉ!";
+        comment.innerText = "Đừng nản lòng! Đọc kỹ các câu dịch và từ vựng mở rộng để sẵn sàng cho bài học tiếp theo!";
+      }
+
+      document.getElementById('scoreModal').style.display = 'flex';
+      launchConfetti();
+    }
+
+    function closeModal() {
+      document.getElementById('scoreModal').style.display = 'none';
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      let pieces = [];
+      const colors = ['#ff80ab', '#8854c0', '#00D26A', '#FDCB6E', '#00C9A7'];
+      
+      for (let i = 0; i < 70; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 4 + 2,
+          rotation: Math.random() * 360,
+          rotSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      let animationFrame;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.rotation += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+        pieces = pieces.filter(p => p.y < canvas.height);
+        if (pieces.length > 0) {
+          animationFrame = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(animationFrame);
+        }
+      }
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      shuffleOptionsOnLoad();
+    });
+  </script>
+</body>
+</html>
